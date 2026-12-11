@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(pp-cpp-third-party VERSION 1.0.0 LANGUAGES C CXX)
+project(pp-cpp-third-party VERSION 1.1.0 LANGUAGES C CXX)
 
 # pp's own copies of the leaf libraries no module owns (pp-specs cpp-source-layout CS020): zlib, sqlite and
 # googletest, each under its standard name (CS015). A build that already has one keeps its own, so the order things are
