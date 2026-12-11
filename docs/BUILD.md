@@ -19,10 +19,27 @@ Add the repository's root at a release tag, with `pp_pin` and `pp_pin_make_avail
 include(FetchContent)
 FetchContent_Declare(pp_cpp_third_party
   GIT_REPOSITORY https://github.com/people-post/pp-cpp-third-party.git
-  GIT_TAG v1.0.0)
+  GIT_TAG v1.1.0)
 FetchContent_MakeAvailable(pp_cpp_third_party)
 target_link_libraries(your_target PRIVATE ZLIB::ZLIB SQLite::SQLite3)
 ```
+
+### One library at a time
+
+A build that needs only some of them includes their modules from a files-only pin, instead of adding the root:
+
+```cmake
+pp_pin(pp-cpp-third-party TAG v1.1.0)
+pp_pin_make_available(pp-cpp-third-party FILES_ONLY)
+pp_pin_source_dir(pp-cpp-third-party _tp)
+include("${_tp}/cmake/PpThirdPartySqlite.cmake")       # SQLite::SQLite3
+# include("${_tp}/cmake/PpThirdPartyZlib.cmake")       # ZLIB::ZLIB
+# include("${_tp}/cmake/PpThirdPartyGoogletest.cmake") # GTest::gtest, GTest::gmock (tests only)
+```
+
+Each module adds its library once, only if the build does not have it yet (under its standard or plain target name),
+whoever includes it first; its settings stay inside it. Several repositories in one build can each include the modules
+they need, in any order. The root includes all three.
 
 What it needs and what it reads:
 
@@ -38,4 +55,5 @@ What it needs and what it reads:
 - Every target is excluded from `all`: a consumer builds what it links.
 
 CI's `consumer` job configures and builds [cmake/consumers/basic](../cmake/consumers/basic/CMakeLists.txt), a project that
-has its own googletest, adds this repository, and links its zlib and sqlite.
+has its own googletest, adds this repository, and links its zlib and sqlite; and
+[cmake/consumers/sqlite-only](../cmake/consumers/sqlite-only/CMakeLists.txt), which includes the SQLite module alone.
