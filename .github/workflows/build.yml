@@ -230,6 +230,11 @@ jobs:
           cmake -S cmake/consumers/basic -B build-consumer -DCMAKE_BUILD_TYPE=Release
           cmake --build build-consumer -j 2
           ./build-consumer/pp_third_party_consumer
+      - name: One library alone (the SQLite module)
+        run: |
+          cmake -S cmake/consumers/sqlite-only -B build-sqlite-only -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-sqlite-only -j 2
+          ./build-sqlite-only/pp_third_party_sqlite_only
 
   # The one check branch protection requires: every job passed or was skipped as planned. A build the changes job skips
   # reports no check of its own (a docs-only PR builds nothing, a scripts-only one Linux alone), so branch protection

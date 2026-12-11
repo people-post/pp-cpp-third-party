@@ -20,7 +20,8 @@ matter. After zlib is added here, a later `find_package(ZLIB)` (curl's, FreeType
 
 ## Use
 
-Pin it and add it ([docs/BUILD.md](docs/BUILD.md)), then link the standard names:
+Pin it and add it, or include only the libraries a build needs, one module each ([docs/BUILD.md](docs/BUILD.md)),
+then link the standard names:
 
 ```cmake
 target_link_libraries(your_target PRIVATE ZLIB::ZLIB SQLite::SQLite3)
