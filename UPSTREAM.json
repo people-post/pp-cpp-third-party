@@ -8,6 +8,7 @@
     "commit": "09155eaa2f9270dc4ed1fa13e2b4b2613e6e4851",
     "local_changes": [
       "zconf.h removed: the build makes it from zconf.h.cmakein, as zlib's own CMakeLists.txt does (it renames the tree's copy away)",
+      "zutil.h: the MACOS/TARGET_OS_MAC block no longer defines fdopen as NULL (only MACOS sets OS_CODE 7): newer macOS SDKs declare fdopen, and the macro breaks their stdio.h. Upstream fixed this in 1.3.1",
       ".github removed"
     ],
     "build": "cmake/PpThirdPartyZlib.cmake, not zlib's CMakeLists.txt: the same sources, checks and definitions, on the target; static library `zlib`, ZLIB::ZLIB"
