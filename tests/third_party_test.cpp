@@ -1,6 +1,7 @@
-// Each library links and works under its standard name: ZLIB::ZLIB, SQLite::SQLite3, GTest::gtest.
+// Each library links and works under its standard name: ZLIB::ZLIB, SQLite::SQLite3, qrcodegen, GTest::gtest.
 
 #include <gtest/gtest.h>
+#include <qrcodegen.hpp>
 #include <sqlite3.h>
 #include <zlib.h>
 
@@ -47,4 +48,54 @@ TEST(Sqlite, InMemoryDatabase) {
   EXPECT_EQ(sqlite3_column_int(stmt, 0), 7);
   sqlite3_finalize(stmt);
   sqlite3_close(db);
+}
+
+namespace {
+/** QrCode::encodeText("Hello, world!", Ecc::LOW) from qrcodegen 1.8.0: '#' dark, '.' light, row by row. */
+const std::string kHelloWorldRows =
+    "#######.....#.#######\n"
+    "#.....#..#.#..#.....#\n"
+    "#.###.#.#.###.#.###.#\n"
+    "#.###.#.#.....#.###.#\n"
+    "#.###.#.##..#.#.###.#\n"
+    "#.....#.####..#.....#\n"
+    "#######.#.#.#.#######\n"
+    "........#.#..........\n"
+    "#.#####..###..#####..\n"
+    "...##..##...##..###.#\n"
+    "...#..#.###.###..###.\n"
+    ".##..#.#..####.#.##..\n"
+    "##.####.#...#.##....#\n"
+    "........#....#####...\n"
+    "#######..##.####..##.\n"
+    "#.....#.#.#.##.#.###.\n"
+    "#.###.#.##.####.#..##\n"
+    "#.###.#.#.#....###...\n"
+    "#.###.#.#####.##..#..\n"
+    "#.....#...#.##..###..\n"
+    "#######.##.#..#.#..#.\n";
+} // namespace
+
+// The smallest code for a short text, and a module pattern pinned from qrcodegen 1.8.0 (UPSTREAM.json): a different
+// version or a broken build changes the rows.
+TEST(Qrcodegen, EncodesAsVersionOneEightZero) {
+  using qrcodegen::QrCode;
+  const QrCode qr = QrCode::encodeText("Hello, world!", QrCode::Ecc::LOW);
+  EXPECT_EQ(qr.getVersion(), 1);
+  EXPECT_EQ(qr.getSize(), 21);
+  std::string rows;
+  for (int y = 0; y < qr.getSize(); ++y) {
+    for (int x = 0; x < qr.getSize(); ++x) {
+      rows += qr.getModule(x, y) ? '#' : '.';
+    }
+    rows += '\n';
+  }
+  EXPECT_EQ(rows, kHelloWorldRows);
+}
+
+TEST(Qrcodegen, FitsAClaimCodeSizedText) {
+  using qrcodegen::QrCode;
+  const QrCode qr = QrCode::encodeText(std::string(600, 'A').c_str(), QrCode::Ecc::MEDIUM);
+  EXPECT_GT(qr.getVersion(), 10);
+  EXPECT_EQ(qr.getSize(), qr.getVersion() * 4 + 17);
 }

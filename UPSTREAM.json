@@ -27,6 +27,22 @@
     "local_changes": [],
     "build": "cmake/PpThirdPartySqlite.cmake: static library `sqlite3`, SQLite::SQLite3, SQLITE_THREADSAFE=1 SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_OMIT_LOAD_EXTENSION SQLITE_OMIT_DEPRECATED. A change to the version or the options is a release of its own: it is the format of databases on users' devices"
   },
+  "qrcodegen": {
+    "path": "qrcodegen",
+    "version": "1.8.0",
+    "license": "MIT (qrcodegen/LICENSE)",
+    "source": "https://github.com/nayuki/QR-Code-generator",
+    "tag": "v1.8.0",
+    "commit": "720f62bddb7226106071d4728c292cb1df519ceb",
+    "files": [
+      "cpp/qrcodegen.cpp → qrcodegen.cpp",
+      "cpp/qrcodegen.hpp → qrcodegen.hpp"
+    ],
+    "local_changes": [
+      "LICENSE added: the License section of the tag's Readme.markdown (upstream keeps its license there, with no LICENSE file)"
+    ],
+    "build": "cmake/PpThirdPartyQrcodegen.cmake: static library `qrcodegen`, position-independent, C++11 or newer"
+  },
   "googletest": {
     "path": "googletest",
     "version": "1.14.0",

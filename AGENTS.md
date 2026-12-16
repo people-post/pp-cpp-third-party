@@ -5,9 +5,10 @@ what is specific to this repository.
 
 ## What this repository is
 
-pp's copies of the leaf libraries no pp module owns: zlib, SQLite and googletest, each under its standard target names
-(`ZLIB::ZLIB`, `SQLite::SQLite3`, `GTest::*`). It holds only plumbing. A library that is part of one module's job, or
-needs a patch for one module, lives in that module's repository instead (pp-specs cpp-source-layout CS020).
+pp's copies of the leaf libraries no pp module owns: zlib, SQLite, the QR code generator and googletest, each under its
+standard target names (`ZLIB::ZLIB`, `SQLite::SQLite3`, `qrcodegen`, `GTest::*`). It holds only plumbing. A library
+that is part of one module's job, or needs a patch for one module, lives in that module's repository instead (pp-specs
+cpp-source-layout CS020).
 
 ## What it builds on
 
@@ -26,7 +27,8 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on
 ./scripts/check_format.sh          # clang-format 23.1.5; only this repository's own sources
 ```
 
-CI builds and tests on Linux, Windows and macOS, and builds `cmake/consumers/basic` and `cmake/consumers/sqlite-only`.
+CI builds and tests on Linux, Windows and macOS, and builds `cmake/consumers/basic`, `cmake/consumers/sqlite-only` and
+`cmake/consumers/qrcodegen-only`.
 
 ## Rules here
 
