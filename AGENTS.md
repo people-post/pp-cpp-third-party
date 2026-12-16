@@ -25,6 +25,7 @@ Nothing: it pins no other repository.
 ```bash
 cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
 ./scripts/check_format.sh          # clang-format 23.1.5; only this repository's own sources
+python3 scripts/check_third_party_notices.py   # THIRD_PARTY_NOTICES.md in step with UPSTREAM.json
 ```
 
 CI builds and tests on Linux, Windows and macOS, and builds `cmake/consumers/basic`, `cmake/consumers/sqlite-only` and

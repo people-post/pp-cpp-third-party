@@ -3,6 +3,11 @@
  * For conditions of distribution and use, see copyright notice in zlib.h
  */
 
+/* Altered by People Post (pp-cpp-third-party), as the zlib licence asks: the MACOS / TARGET_OS_MAC block no longer
+ * defines fdopen as NULL (newer macOS SDKs declare fdopen, and the macro breaks their stdio.h). Upstream made the same
+ * change in zlib 1.3.1.
+ */
+
 /* WARNING: this file should *not* be used by applications. It is
    part of the implementation of the compression library and is
    subject to change. Applications should only use zlib.h.
