@@ -9,9 +9,16 @@
     "local_changes": [
       "zconf.h removed: the build makes it from zconf.h.cmakein, as zlib's own CMakeLists.txt does (it renames the tree's copy away)",
       "zutil.h: the MACOS/TARGET_OS_MAC block no longer defines fdopen as NULL (only MACOS sets OS_CODE 7): newer macOS SDKs declare fdopen, and the macro breaks their stdio.h. Upstream fixed this in 1.3.1",
-      ".github removed"
+      ".github removed",
+      "zutil.h says it was altered, in a comment under its copyright header (the zlib licence asks for altered versions to be plainly marked)"
     ],
-    "build": "cmake/PpThirdPartyZlib.cmake, not zlib's CMakeLists.txt: the same sources, checks and definitions, on the target; static library `zlib`, ZLIB::ZLIB"
+    "build": "cmake/PpThirdPartyZlib.cmake, not zlib's CMakeLists.txt: the same sources, checks and definitions, on the target; static library `zlib`, ZLIB::ZLIB",
+    "name": "zlib",
+    "spdx": "Zlib",
+    "shipped": true,
+    "licence_files": [
+      "zlib/LICENSE"
+    ]
   },
   "sqlite": {
     "path": "sqlite",
@@ -24,8 +31,16 @@
       "sqlite3.h",
       "sqlite3ext.h"
     ],
-    "local_changes": [],
-    "build": "cmake/PpThirdPartySqlite.cmake: static library `sqlite3`, SQLite::SQLite3, SQLITE_THREADSAFE=1 SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_OMIT_LOAD_EXTENSION SQLITE_OMIT_DEPRECATED. A change to the version or the options is a release of its own: it is the format of databases on users' devices"
+    "local_changes": [
+      "PUBLIC-DOMAIN.txt added: SQLite's public-domain notice, quoted from sqlite3.h (SQLite has no licence file)"
+    ],
+    "build": "cmake/PpThirdPartySqlite.cmake: static library `sqlite3`, SQLite::SQLite3, SQLITE_THREADSAFE=1 SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_OMIT_LOAD_EXTENSION SQLITE_OMIT_DEPRECATED. A change to the version or the options is a release of its own: it is the format of databases on users' devices",
+    "name": "SQLite",
+    "spdx": "blessing",
+    "shipped": true,
+    "licence_files": [
+      "sqlite/PUBLIC-DOMAIN.txt"
+    ]
   },
   "qrcodegen": {
     "path": "qrcodegen",
@@ -41,7 +56,13 @@
     "local_changes": [
       "LICENSE added: the License section of the tag's Readme.markdown (upstream keeps its license there, with no LICENSE file)"
     ],
-    "build": "cmake/PpThirdPartyQrcodegen.cmake: static library `qrcodegen`, position-independent, C++11 or newer"
+    "build": "cmake/PpThirdPartyQrcodegen.cmake: static library `qrcodegen`, position-independent, C++11 or newer",
+    "name": "QR Code generator",
+    "spdx": "MIT",
+    "shipped": true,
+    "licence_files": [
+      "qrcodegen/LICENSE"
+    ]
   },
   "googletest": {
     "path": "googletest",
@@ -53,6 +74,10 @@
     "local_changes": [
       ".github removed"
     ],
-    "build": "googletest's own CMakeLists.txt via cmake/PpThirdPartyGoogletest.cmake: gmock on, shared CRT, nothing installed"
+    "build": "googletest's own CMakeLists.txt via cmake/PpThirdPartyGoogletest.cmake: gmock on, shared CRT, nothing installed",
+    "name": "GoogleTest",
+    "spdx": "BSD-3-Clause",
+    "shipped": false,
+    "fetched_in": "cmake/consumers/basic/CMakeLists.txt"
   }
 }

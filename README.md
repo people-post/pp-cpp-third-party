@@ -9,7 +9,7 @@ depends on nothing.
 | Library | Version | Targets | License |
 | --- | --- | --- | --- |
 | zlib | 1.3 | `zlib`, `ZLIB::ZLIB` | zlib ([zlib/LICENSE](zlib/LICENSE)) |
-| SQLite | 3.53.3 (amalgamation) | `sqlite3`, `SQLite::SQLite3` | public domain |
+| SQLite | 3.53.3 (amalgamation) | `sqlite3`, `SQLite::SQLite3` | public domain ([sqlite/PUBLIC-DOMAIN.txt](sqlite/PUBLIC-DOMAIN.txt)) |
 | QR Code generator (Project Nayuki, C++) | 1.8.0 | `qrcodegen` (`#include <qrcodegen.hpp>`) | MIT ([qrcodegen/LICENSE](qrcodegen/LICENSE)) |
 | googletest | 1.14.0 | `GTest::gtest`, `GTest::gtest_main`, `GTest::gmock`, `GTest::gmock_main` | BSD-3-Clause ([googletest/LICENSE](googletest/LICENSE)) |
 
@@ -32,7 +32,8 @@ target_link_libraries(your_target PRIVATE ZLIB::ZLIB SQLite::SQLite3)
 ## Changing a library
 
 - **A new version** replaces the library's folder with the upstream tag's tree (minus the local changes UPSTREAM.json
-  lists), updates UPSTREAM.json and the test's version check, and is a release of its own whose notes say what changed.
+  lists), updates UPSTREAM.json, THIRD_PARTY_NOTICES.md and the test's version check, and is a release of its own whose
+  notes say what changed.
   SQLite's version and options are the format of databases on users' devices: a change to either is called out.
 - **A patch pp needs for one module** means the library moves to that module's repository (CS020).
 
@@ -54,4 +55,6 @@ the last commit of the PR; once every check of that PR has passed, its merge com
 ## License
 
 This repository's own files (the CMake, tests and scripts) are MIT ([LICENSE](LICENSE)). Each library keeps its own
-license, in its folder.
+license, in its folder. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) gathers them, with what pp changed, for a
+product to ship; `scripts/check_third_party_notices.py` (pp-cpp-common's canonical check) keeps it in step with
+UPSTREAM.json (pp-specs cpp-source-layout CS023).
