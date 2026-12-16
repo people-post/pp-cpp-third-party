@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # C, C++ and Objective-C++ formatting: every first-party source is clang-formatted with the repo's .clang-format,
 # by exactly clang-format 23.1.5 (other versions format differently): `pip install clang-format==23.1.5`, or set
-# CLANG_FORMAT to that binary. The libraries' own trees (zlib/, sqlite/, googletest/) are left as they came.
+# CLANG_FORMAT to that binary. The libraries' own trees (zlib/, sqlite/, qrcodegen/, googletest/) are left as they
+# came.
 #
 #   check_format.sh          check: list the files that are not formatted, exit 1 if any (CI)
 #   check_format.sh --fix    format them in place
@@ -18,7 +19,7 @@ fi
 
 files() {
   git ls-files -z -- '*.h' '*.hpp' '*.hh' '*.c' '*.cc' '*.cpp' '*.cxx' '*.mm' '*.m' '*.inl' |
-    tr '\0' '\n' | grep -vE '^(zlib|sqlite|googletest)/' || true
+    tr '\0' '\n' | grep -vE '^(zlib|sqlite|qrcodegen|googletest)/' || true
 }
 
 if [[ "${1:-}" == "--fix" ]]; then
