@@ -31,6 +31,11 @@ function(_pp_third_party_add_opus)
       set(${_pp_opus_off} OFF)
     endif()
   endforeach()
+  # Opus registers its tests when the consumer's BUILD_TESTING is on (include(CTest)); its programs are never built
+  # here, so they would only fail. Its tests come only with OPUS_BUILD_TESTING.
+  if(NOT OPUS_BUILD_TESTING)
+    set(BUILD_TESTING OFF)
+  endif()
   add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../opus" "${CMAKE_CURRENT_BINARY_DIR}/opus" EXCLUDE_FROM_ALL)
 endfunction()
 _pp_third_party_add_opus()
