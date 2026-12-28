@@ -64,6 +64,26 @@
       "qrcodegen/LICENSE"
     ]
   },
+  "opus": {
+    "path": "opus",
+    "version": "1.5.2",
+    "license": "BSD-3-Clause (opus/COPYING; opus/LICENSE_PLEASE_READ.txt for the patent licences)",
+    "source": "https://github.com/xiph/opus",
+    "tag": "v1.5.2",
+    "commit": "ddbe48383984d56acd9e1ab6a090c54ca6b735a6",
+    "local_changes": [
+      "Every file carried is the tag's, byte for byte; left out, as no build reads them: dnn/torch and dnn/training_tf2 (model training code and data), training (the same), doc (documents), .github and .gitlab-ci.yml (upstream's CI)",
+      "The tag's tree is 0aba3f87ec9da9f71045c215e13d2aa7c8abba7c; with the paths above left out it is b58a4ae6ad3e8340787bbbcb9f9b660dccd3101b, the tree of opus/ here"
+    ],
+    "build": "Opus's own CMakeLists.txt via cmake/PpThirdPartyOpus.cmake: Opus's defaults for the codec, no tests or programs, nothing installed, OPUS_PACKAGE_VERSION 1.5.2 (the tree has no .git to describe it from); static library `opus`, Opus::opus. DEEP_PLC, DRED and OSCE stay off: their model weights are not in the tag. A change to the version or the options is a release of its own: it changes the sound the codec makes",
+    "name": "Opus",
+    "spdx": "BSD-3-Clause",
+    "shipped": true,
+    "licence_files": [
+      "opus/COPYING",
+      "opus/LICENSE_PLEASE_READ.txt"
+    ]
+  },
   "googletest": {
     "path": "googletest",
     "version": "1.14.0",

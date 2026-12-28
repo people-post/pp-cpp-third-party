@@ -1,6 +1,7 @@
 name: build
 
-# Multi-platform CI for pp-cpp-third-party: zlib, sqlite, qrcodegen and googletest, built and tested on each system.
+# Multi-platform CI for pp-cpp-third-party: zlib, sqlite, qrcodegen, opus and googletest, built and tested on each
+# system.
 
 on:
   push:
@@ -59,6 +60,7 @@ jobs:
               - 'zlib/**'
               - 'sqlite/**'
               - 'qrcodegen/**'
+              - 'opus/**'
               - 'googletest/**'
               - 'tests/**'
               - 'cmake/**'
@@ -243,6 +245,11 @@ jobs:
           cmake -S cmake/consumers/qrcodegen-only -B build-qrcodegen-only -DCMAKE_BUILD_TYPE=Release
           cmake --build build-qrcodegen-only -j 2
           ./build-qrcodegen-only/pp_third_party_qrcodegen_only
+      - name: One library alone (the Opus module)
+        run: |
+          cmake -S cmake/consumers/opus-only -B build-opus-only -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-opus-only -j 2
+          ./build-opus-only/pp_third_party_opus_only
 
   # The one check branch protection requires: every job passed or was skipped as planned. A build the changes job skips
   # reports no check of its own (a docs-only PR builds nothing, a scripts-only one Linux alone), so branch protection

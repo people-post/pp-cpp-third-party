@@ -1,4 +1,4 @@
-# A project that needs only SQLite: it includes that library's module alone (docs/BUILD.md), and gets no zlib and no
+# A project that needs only SQLite: it includes that library's module alone (docs/BUILD.md), and gets no zlib, Opus or
 # googletest. CI configures, builds and runs it.
 #
 #   cmake -S cmake/consumers/sqlite-only -B build-sqlite-only [-DPP_CPP_THIRD_PARTY_DIR=<checkout>]
@@ -11,7 +11,7 @@ set(PP_CPP_THIRD_PARTY_DIR "${_default_dir}" CACHE PATH "The pp-cpp-third-party 
 include("${PP_CPP_THIRD_PARTY_DIR}/cmake/PpThirdPartySqlite.cmake")
 include("${PP_CPP_THIRD_PARTY_DIR}/cmake/PpThirdPartySqlite.cmake") # a second include changes nothing
 
-foreach(_other zlib ZLIB::ZLIB gtest GTest::gtest)
+foreach(_other zlib ZLIB::ZLIB opus Opus::opus gtest GTest::gtest)
   if(TARGET ${_other})
     message(FATAL_ERROR "the SQLite module alone brought ${_other}")
   endif()
