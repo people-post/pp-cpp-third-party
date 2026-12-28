@@ -1,10 +1,14 @@
-// Each library links and works under its standard name: ZLIB::ZLIB, SQLite::SQLite3, qrcodegen, GTest::gtest.
+// Each library links and works under its standard name: ZLIB::ZLIB, SQLite::SQLite3, qrcodegen, Opus::opus,
+// GTest::gtest.
 
 #include <gtest/gtest.h>
+#include <opus.h>
 #include <qrcodegen.hpp>
 #include <sqlite3.h>
 #include <zlib.h>
 
+#include <cmath>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -98,4 +102,56 @@ TEST(Qrcodegen, FitsAClaimCodeSizedText) {
   const QrCode qr = QrCode::encodeText(std::string(600, 'A').c_str(), QrCode::Ecc::MEDIUM);
   EXPECT_GT(qr.getVersion(), 10);
   EXPECT_EQ(qr.getSize(), qr.getVersion() * 4 + 17);
+}
+
+TEST(Opus, IsTheVersionInUpstreamJson) {
+  EXPECT_STREQ(opus_get_version_string(), "libopus 1.5.2");
+}
+
+// Speech over a network: a VoIP encoder with its rate, complexity and in-band FEC set, 20 ms frames of a tone at
+// 48 kHz, each packet's length read back, decoded, and one lost packet filled in by the decoder.
+TEST(Opus, VoipFramesRoundTrip) {
+  constexpr int kRate = 48000;
+  constexpr int kFrame = kRate / 50; // 20 ms
+  int error = OPUS_OK;
+  OpusEncoder* enc = opus_encoder_create(kRate, 1, OPUS_APPLICATION_VOIP, &error);
+  ASSERT_EQ(error, OPUS_OK);
+  ASSERT_NE(enc, nullptr);
+  EXPECT_EQ(opus_encoder_ctl(enc, OPUS_SET_BITRATE(24000)), OPUS_OK);
+  EXPECT_EQ(opus_encoder_ctl(enc, OPUS_SET_COMPLEXITY(5)), OPUS_OK);
+  EXPECT_EQ(opus_encoder_ctl(enc, OPUS_SET_INBAND_FEC(1)), OPUS_OK);
+  EXPECT_EQ(opus_encoder_ctl(enc, OPUS_SET_PACKET_LOSS_PERC(10)), OPUS_OK);
+  opus_int32 lookahead = 0;
+  EXPECT_EQ(opus_encoder_ctl(enc, OPUS_GET_LOOKAHEAD(&lookahead)), OPUS_OK);
+  EXPECT_GT(lookahead, 0);
+  OpusDecoder* dec = opus_decoder_create(kRate, 1, &error);
+  ASSERT_EQ(error, OPUS_OK);
+  ASSERT_NE(dec, nullptr);
+
+  std::vector<opus_int16> pcm(kFrame);
+  std::vector<opus_int16> out(kFrame);
+  std::vector<unsigned char> packet(1500);
+  double last_energy = 0;
+  for (int f = 0; f < 25; ++f) {
+    for (int i = 0; i < kFrame; ++i) {
+      const double t = static_cast<double>(f * kFrame + i) / kRate;
+      pcm[i] = static_cast<opus_int16>(8000.0 * std::sin(2.0 * 3.14159265358979 * 440.0 * t));
+    }
+    const opus_int32 bytes =
+        opus_encode(enc, pcm.data(), kFrame, packet.data(), static_cast<opus_int32>(packet.size()));
+    ASSERT_GT(bytes, 0) << "frame " << f;
+    EXPECT_EQ(opus_packet_get_nb_samples(packet.data(), bytes, kRate), kFrame);
+    ASSERT_EQ(opus_decode(dec, packet.data(), bytes, out.data(), kFrame, 0), kFrame);
+    last_energy = 0;
+    for (const opus_int16 s : out) {
+      last_energy += static_cast<double>(s) * s;
+    }
+  }
+  // The tone comes back: its mean square is 8000²/2 = 32e6; well past a quarter of it once the codec has settled.
+  EXPECT_GT(last_energy / kFrame, 8e6);
+  // A lost packet: the decoder fills in a frame of its own.
+  EXPECT_EQ(opus_decode(dec, nullptr, 0, out.data(), kFrame, 0), kFrame);
+
+  opus_decoder_destroy(dec);
+  opus_encoder_destroy(enc);
 }
