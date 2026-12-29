@@ -251,9 +251,9 @@ jobs:
           cmake --build build-opus-only -j 2
           ./build-opus-only/pp_third_party_opus_only
 
-  # GCC 12 as Debian 12 ships it (the oldest compiler these libraries are built with), Release, every warning an
-  # error (CMAKE_COMPILE_WARNING_AS_ERROR: the libraries keep their own warning flags), and the whole suite. Not one of
-  # the jobs `required` waits for.
+  # GCC 12 as Debian 12 ships it (the oldest compiler these libraries are built with), Release, every warning an error
+  # (CMAKE_COMPILE_WARNING_AS_ERROR: the libraries keep their own warning flags), and the whole suite.
+  # Informational for now: not among the jobs `required` waits for, so a red run here does not gate a merge.
   gcc12:
     needs: changes
     if: needs.changes.outputs.code == 'true'
